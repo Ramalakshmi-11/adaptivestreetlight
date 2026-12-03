@@ -1,38 +1,41 @@
-#Adaptive Street Light Control Using LPC2148
+# Adaptive Street Light Control Using LPC2148
 
 An Embedded C-based intelligent streetlight automation system using the ARM7 LPC2148 microcontroller. The system combines RTC-based time scheduling and LDR-based ambient light sensing to automatically control streetlight operation, helping reduce unnecessary power consumption.
 
 ---
 
-##Table of Contents
+## Table of Contents
 
 - [Project Objective](#project-objective)
 - [System Overview](#system-overview)
-- [Key Features] (#key-features)
+- [Key Features](#key-features)
 - [Hardware Components](#hardware-components)
+- [System Architecture](#system-architecture)
 - [System Operation](#system-operation)
 - [Working Principle](#working-principle)
 - [Firmware Modules](#firmware-modules)
 - [Build and Flash Instructions](#build-and-flash-instructions)
+- [Applications](#applications)
 - [Future Improvements](#future-improvements)
-
-
-
-##Project Objective
-
-The main objective of this project is to develop an intelligent streetlight control system that automatically operates streetlights based on predefined time schedules and surrounding environmental illumination.
-
-The system uses an RTC for time management and an LDR sensor to detect ambient light intensity.
-
-Users can configure ON/OFF timings through a keypad-based interface.
+- [Conclusion](#conclusion)
 
 ---
 
-##System Overview
+## Project Objective
+
+The main objective of this project is to develop an intelligent streetlight control system that automatically operates streetlights based on predefined time schedules and surrounding environmental illumination.
+
+The system uses an RTC (Real-Time Clock) for time management and an LDR (Light Dependent Resistor) sensor to detect ambient light intensity.
+
+Users can configure the streetlight ON/OFF timings through a keypad-based interface.
+
+---
+
+## System Overview
 
 The project is implemented using the LPC2148 ARM7 microcontroller.
 
-The system integrates multiple hardware peripherals to acheive automatic streetlight control. 
+The system integrates multiple hardware peripherals to achieve automatic streetlight control 
 
 ###Major Modules
 - **LPC2148 Microcontroller:** LPC2148 Controls the complete system operation.
