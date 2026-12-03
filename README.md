@@ -16,12 +16,13 @@ An Embedded C-based adaptive street lighting system built on the ARM7 LPC2148 mi
 - [Clock Configuration](#clock-configuration)
 - [Firmware Modules](#firmware-modules)
 - [Firmware Configuration](#firmware-configuration)
+- [Block Diagram](#block-diagram)
 - [Build and Flash Instructions](#build-and-flash-instructions)
 - [Validation Checklist](#validation-checklist)
 - [Project Structure](#project-structure)
-- [Block Diagram.](#Block-Diagram)
 - [Repository Structure](#repository-structure)
 - [Future Improvements](#future-improvements)
+  
 ---
 
 ## Project Objective
@@ -167,7 +168,7 @@ The ambient brightness threshold is defined in the application header/source:
 ---
 ## Block Diagram
 
-
+![Adaptive Street Light Block Diagram](./blockdiagram.png.jpeg)
 
 ## Build and Flash Instructions
 
