@@ -1,50 +1,52 @@
-Adaptive Street Light Control Using LPC2148
+#Adaptive Street Light Control Using LPC2148
 
 An Embedded C-based intelligent streetlight automation system using the ARM7 LPC2148 microcontroller. The system combines RTC-based time scheduling and LDR-based ambient light sensing to automatically control streetlight operation, helping reduce unnecessary power consumption.
 
+---
 
+##Table of Contents
 
-Table of Contents
-
-- "Project Objective" (#project-objective)
-- "System Overview" (#system-overview)
-- "Key Features" (#key-features)
-- "Hardware Components" (#hardware-components)
-- "System Operation" (#system-operation)
-- "Working Principle" (#working-principle)
-- "Firmware Modules" (#firmware-modules)
-- "Build and Flash Instructions" (#build-and-flash-instructions)
-- "Future Improvements" (#future-improvements)
-
-
-
-Project Objective
-
-To develop an intelligent streetlight control system that automatically operates streetlights based on predefined time schedules and surrounding environmental illumination.
-
-The system uses an RTC for time management and an LDR sensor to detect ambient light intensity. Users can configure ON/OFF timings through a keypad-based interface.
+- [Project Objective](#project-objective)
+- [System Overview](#system-overview)
+- [Key Features] (#key-features)
+- [Hardware Components](#hardware-components)
+- [System Operation](#system-operation)
+- [Working Principle](#working-principle)
+- [Firmware Modules](#firmware-modules)
+- [Build and Flash Instructions](#build-and-flash-instructions)
+- [Future Improvements](#future-improvements)
 
 
 
-System Overview
+##Project Objective
+
+The main objective of this project is to develop an intelligent streetlight control system that automatically operates streetlights based on predefined time schedules and surrounding environmental illumination.
+
+The system uses an RTC for time management and an LDR sensor to detect ambient light intensity.
+
+Users can configure ON/OFF timings through a keypad-based interface.
+
+---
+
+##System Overview
 
 The project is implemented using the LPC2148 ARM7 microcontroller.
 
-The system integrates the following modules:
+The system integrates multiple hardware peripherals to acheive automatic streetlight control. 
 
-- Microcontroller: LPC2148 manages the complete system operation.
-- RTC: Maintains real-time clock and date information.
-- LDR Sensor: Detects surrounding light intensity.
-- ADC: Converts the analog LDR output into digital values.
-- LCD: Displays time, date, light intensity, and system status.
-- 4×4 Keypad: Allows users to configure streetlight timings.
-- External Interrupt: Provides access to the configuration menu.
-
+###Major Modules
+- **LPC2148 Microcontroller:** LPC2148 Controls the complete system operation.
+- **RTC Module:** Maintains real-time clock and date information.
+- **LDR Sensor:** Detects surrounding light intensity.
+- **ADC:** Converts the analog LDR output into digital values.
+- **16x2 LCD:** Displays time, date, light intensity, and system status.
+- **4×4 Keypad:** Allows users to configure streetlight timings.
+- **External Interrupt:** Provides access to the configuration menu.
+-**LED:** Represents the streetlight output
 The streetlight operates based on two conditions: the configured time schedule and the ambient light intensity.
+---
 
-
-
-Key Features
+##Key Features
 
 - Automatic streetlight ON/OFF control.
 - RTC-based scheduling.
@@ -56,84 +58,144 @@ Key Features
 - Interrupt-driven configuration menu.
 - Modular Embedded C implementation.
 
+---
 
+## Hardware Components
 
-Hardware Components
+| Component | Description |
+|---|---|
+| LPC2148 | ARM7 Microcontroller |
+| LDR Sensor | Ambient light detection |
+| ADC | Analog-to-digital conversion |
+| RTC | Time and date management |
+| 16×2 LCD | Display interface |
+| 4×4 Keypad | User input interface |
+| LED | Streetlight output indication |
+| Resistors | Voltage divider and interfacing |
 
-Component| Purpose
-LPC2148| Main ARM7 microcontroller
-LDR Sensor| Ambient light detection
-ADC| Analog-to-digital conversion
-RTC| Time and date management
-16×2 LCD| Display interface
-4×4 Keypad| User input and configuration
-LED| Streetlight output indication
-Voltage Divider| LDR sensor interfacing
+---
+## System Architecture
 
+The system consists of three major sections.
 
+### 1. Input Section
 
-System Operation
+- LDR Sensor
+- 4×4 Keypad
 
-1. Initialize the LPC2148 peripherals.
-2. Configure the RTC, LCD, keypad, ADC, and interrupt.
-3. Read the current time from the RTC.
-4. Read the ambient light intensity through the LDR sensor and ADC.
-5. Compare the current time with the configured ON/OFF schedule.
-6. Check the environmental illumination level.
-7. Control the streetlight based on both conditions.
-8. Display the current system status on the LCD.
+### 2. Processing Section
 
+- LPC2148 Microcontroller
+- ADC Peripheral
+- RTC Interface
 
+### 3. Output Section
 
-Working Principle
+- 16×2 LCD Display
+- LED Streetlight Indication
 
-The system uses a combination of time-based scheduling and environmental illumination sensing.
+The LPC2148 acts as the central processing unit and coordinates communication between all the peripherals.
 
-- The RTC continuously maintains the current time.
-- The LDR detects the surrounding light intensity.
-- The ADC converts the LDR analog signal into digital data.
-- The microcontroller evaluates the time and illumination conditions.
-- The streetlight is switched ON when both configured conditions are satisfied.
-- Otherwise, the streetlight remains OFF.
+---
 
+## System Operation
 
+The system operates through the following sequence:
 
-Firmware Modules
+1. Initialize the LPC2148 microcontroller.
+2. Configure the required peripherals.
+3. Initialize RTC, LCD, Keypad, ADC and External Interrupt.
+4. Read the current time from the RTC.
+5. Read ambient light intensity using the LDR sensor.
+6. Convert analog sensor output into digital data using ADC.
+7. Compare the current time with the configured streetlight schedule.
+8. Evaluate the environmental illumination level.
+9. Control the streetlight according to the programmed conditions.
+10. Display the current time and system status on the LCD.
 
-Module| Responsibility
-"project_main.c"| Main application logic
-"ADC.c"| ADC initialization and conversion
-"ldr.c"| LDR sensor interfacing
-"rtc.c"| RTC initialization and time management
-"lcd.c"| LCD display operations
-"kpm.c"| Keypad scanning and key detection
-"intrpt.c"| External interrupt handling
-"settime.c"| RTC and schedule configuration
-"delay.c"| Delay generation
+---
 
+## Working Principle
 
+### 1. Time-Based Control
 
-Build and Flash Instructions
+The RTC maintains the current time and date. The microcontroller compares the RTC time with the user-configured streetlight ON/OFF timings.
 
-1. Install Keil µVision.
-2. Create or open an LPC2148 project.
+### 2. Light-Based Control
+
+The LDR sensor detects surrounding light intensity. Its analog output is given to the ADC of the LPC2148, which converts the signal into digital values.
+
+### 3. Streetlight Control
+
+The microcontroller processes the time and illumination information and controls the streetlight according to the programmed logic.
+
+---
+
+## Firmware Modules
+
+The firmware is developed using Embedded C.
+
+| Module | Function |
+|---|---|
+| Main Program | Controls overall application flow |
+| ADC Module | Reads analog sensor values |
+| LDR Module | Interfaces with the light sensor |
+| RTC Module | Maintains time and date |
+| LCD Module | Displays information |
+| Keypad Module | Scans and detects key inputs |
+| Interrupt Module | Handles external interrupt events |
+| Time Configuration | Configures RTC and streetlight timings |
+| Delay Module | Generates required delays |
+
+---
+
+## Build and Flash Instructions
+
+1. Install Keil µVision IDE.
+2. Create an LPC2148 microcontroller project.
 3. Add the required Embedded C source and header files.
-4. Configure the target microcontroller as LPC2148.
-5. Compile the project and resolve any errors.
-6. Generate the HEX file.
-7. Flash the HEX file onto the LPC2148 board using Flash Magic.
-8. Verify the RTC, keypad, LCD, LDR, and streetlight operation.
+4. Configure the target microcontroller.
+5. Compile the project.
+6. Resolve compilation errors, if any.
+7. Generate the HEX file.
+8. Connect the LPC2148 development board.
+9. Flash the HEX file using Flash Magic.
+10. Verify the operation of all hardware modules.
 
+---
 
+## Applications
 
-Future Improvements
+- Smart streetlight automation.
+- Energy-efficient lighting systems.
+- Automatic outdoor lighting.
+- Smart city infrastructure.
+- Intelligent lighting management systems.
 
-- Wireless monitoring and control.
-- IoT-based streetlight management.
+---
+
+## Future Improvements
+
+- IoT-based remote monitoring.
+- Wireless streetlight control.
 - Energy consumption monitoring.
 - Automatic brightness adjustment.
-- Centralized monitoring of multiple streetlights.
+- Centralized streetlight management.
+- Fault detection and notification.
+
+---
+
+## Conclusion
+
+The Adaptive Street Light Control System demonstrates the application of embedded systems in intelligent lighting automation.
+
+By integrating the LPC2148 microcontroller, RTC, LDR sensor, ADC, LCD and keypad, the system provides an automated approach to streetlight management based on time scheduling and environmental illumination.
+
+---
+
+*Technologies Used:* Embedded C | ARM7 LPC2148 | ADC | RTC | LCD | Keypad
+
+*Project Domain:* Embedded Systems and Microcontrollers
 
 
 
-Developed using Embedded C and LPC2148 ARM7 Microcontroller.
